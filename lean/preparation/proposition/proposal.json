@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B_k$ denote the $k$-th Bernoulli number. For each natural number $n>1$, define the rational number\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}\\,(2n+1)(3^n+1)B_{2n}.\n$$",
+      "id": "bernoulli-expression",
+      "lean_fragment": "def CloitreA090825.F (n : ℕ) : ℚ :=\n  (3 / 2) * (1 / (n : ℚ)) * (2 * n + 1) * (3 ^ n + 1) * bernoulli (2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ is a natural number with $n>1$ and is composite.",
+      "id": "composite-index",
+      "lean_fragment": "∀ n : ℕ, 1 < n → ¬ Nat.Prime n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime divisor $p$ of $n$, the natural number $2p+1$ is composite.",
+      "id": "prime-divisors",
+      "lean_fragment": "def CloitreA090825.A053176 (p : ℕ) : Prop :=\n  Nat.Prime p ∧ ¬ Nat.Prime (2 * p + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every composite $n$ whose prime divisors all belong to OEIS A053176 (so $2p+1$ is composite for every prime divisor $p$ of $n$), must $F(n)$ be an integer?",
+      "id": "universal-integrality",
+      "lean_fragment": "∀ n : ℕ, 1 < n → ¬ Nat.Prime n →\n    (∀ p : ℕ, Nat.Prime p → p ∣ n → CloitreA090825.A053176 p) →\n      ∃ z : ℤ, CloitreA090825.F n = z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-485bcb198db7972a517d7b65442d0e67a3697e97",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target captures the full affirmative conjecture, so the fixed TrureTuring disproof can settle precisely this proposition after CI validation.",
+      "credit": "Benoit Cloitre proposed the conjecture in OEIS A090825, COMMENTS first sentence, with AUTHOR dated February 11, 2004. The fixed TrureTuring declaration result provides the subsequent refutation.",
+      "motivation": "The proposed prime-factor criterion would decide membership in a family of Bernoulli integrality instances using the arithmetic of the index.",
+      "statement": "Let $B_k$ denote the $k$-th Bernoulli number. For each natural number $n>1$, define the rational number\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}\\,(2n+1)(3^n+1)B_{2n}.\n$$\n\nFor every composite $n$ whose prime divisors all belong to OEIS A053176 (so $2p+1$ is composite for every prime divisor $p$ of $n$), must $F(n)$ be an integer?",
+      "title": "Cloitre’s Bernoulli integrality conjecture for OEIS A090825"
+    },
+    "zh": {
+      "contribution": "冻结目标完整形式化猜想的肯定命题，固定 TrureTuring 声明提供对应的否证，待题仓 CI 验证。",
+      "credit": "猜想归属 OEIS A090825 的 Benoit Cloitre，AUTHOR 栏日期为 2004 年 2 月 11 日。后续完整形式化否证归属固定 TrureTuring 声明 result。",
+      "motivation": "该猜想试图通过下标的素因数条件判断一类伯努利数有理表达式的整性。",
+      "statement": "设 $B_k$ 为第 $k$ 个伯努利数。对每个自然数 $n>1$，定义有理数\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}\\,(2n+1)(3^n+1)B_{2n}.\n$$\n\n对任意合数 $n$，若它的每个素因子 $p$ 都属于 OEIS A053176（即 $2p+1$ 为合数），$F(n)$ 是否必为整数？",
+      "title": "Cloitre 的 OEIS A090825 伯努利数整性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101150-2E74-cloitre-a090825-bernoulli-integrality",
+  "review_scope": {
+    "boundary_cases": "The positive composite domain excludes n = 0 and n = 1 as well as primes. For prime p the number 2*p+1 exceeds one, so nonprimality expresses compositeness.",
+    "correspondence": {
+      "conclusion": "Sequence membership for a composite index is equivalent to integrality of F n. The Lean existential integer equality expresses this conclusion.",
+      "correspondence": "The README and both accepted translations present the positive conjecture. The Lean quantifiers, implication direction, and all definitions match the archived original. The upstream claim is definitionally identical after renaming.",
+      "definitions": "The archived NAME field and A053176 link title specify both definitions. F n uses the same five rational factors and bernoulli (2*n), while A053176 p requires primality of p and compositeness of 2*p+1.",
+      "hypotheses": "The target has precisely the composite natural index restriction and a universal premise over each prime divisor of that index.",
+      "reviewer": "site-review-wq4fL2EJK3Ld6FVfVQsmnXGon5uzGndfmqeWnZMlbdg",
+      "scope": "The selected proposition is the first COMMENTS conjecture. The later prime congruence assertion and the subsequence finiteness question are independently located in the same COMMENTS paragraph.",
+      "source_statement": "OEIS A090825 COMMENTS sentence one asserts that composite numbers with all prime factors in A053176 are in the sequence. NAME gives the rational expression."
+    },
+    "dependencies": "The frozen target imports Mathlib.NumberTheory.Bernoulli and uses standard natural primality, divisibility, rational arithmetic and integer coercion.",
+    "domains": "Indices n and prime divisors p are naturals, F n takes values in rationals, and the integer witness z belongs to ℤ.",
+    "nonvacuity": "The fixed refutation uses n = 833 = 7*7*17, whose prime divisors give 15 and 35 under 2*p+1. The hypotheses are satisfiable.",
+    "preparer": "site-publication-485bcb198db7972a517d7b65442d0e67a3697e97",
+    "reviewer": "site-review-wq4fL2EJK3Ld6FVfVQsmnXGon5uzGndfmqeWnZMlbdg",
+    "source_sha256": "7a5d2dedd12b2b1b7e4829e833382e4b91f649aec9e38c15ef2e6bc555edafd2",
+    "target_digest": "198e3bb67aabbf3f88b69d7b7163c55d524510e8ab8dff6af151c83d0357a4e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoit Cloitre"
+    ],
+    "locator": "A090825, COMMENTS, first sentence. The sequence heading defines the expression, and the A053176 link in that sentence specifies the allowed prime factors.",
+    "path": "README.md",
+    "prior_credit": "Benoit Cloitre posed the conjecture in OEIS A090825. The cited TrureTuring formalization refutes the full conjecture with the composite index 833.",
+    "revision": "485bcb198db7972a517d7b65442d0e67a3697e97",
+    "sha256": "7a5d2dedd12b2b1b7e4829e833382e4b91f649aec9e38c15ef2e6bc555edafd2"
+  },
+  "source_digest": "7a5d2dedd12b2b1b7e4829e833382e4b91f649aec9e38c15ef2e6bc555edafd2",
+  "sources": {
+    "README.md": {
+      "sha256": "7a5d2dedd12b2b1b7e4829e833382e4b91f649aec9e38c15ef2e6bc555edafd2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Bernoulli\n\n/-- The rational expression used to define OEIS A090825. -/\ndef CloitreA090825.F (n : ℕ) : ℚ :=\n  (3 / 2) * (1 / (n : ℚ)) * (2 * n + 1) * (3 ^ n + 1) * bernoulli (2 * n)\n\n/-- Membership in OEIS A053176. -/\ndef CloitreA090825.A053176 (p : ℕ) : Prop :=\n  Nat.Prime p ∧ ¬ Nat.Prime (2 * p + 1)\n\n/-- Cloitre's integrality conjecture in the first sentence of A090825 COMMENTS. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → ¬ Nat.Prime n →\n    (∀ p : ℕ, Nat.Prime p → p ∣ n → CloitreA090825.A053176 p) →\n      ∃ z : ℤ, CloitreA090825.F n = z\n",
+    "state": "preparing",
+    "target_digest": "198e3bb67aabbf3f88b69d7b7163c55d524510e8ab8dff6af151c83d0357a4e0"
+  },
+  "target_id": "proposition"
+}
