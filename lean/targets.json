@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101150-2E74-cloitre-a090825-bernoulli-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B_k$ denote the $k$-th Bernoulli number. For each natural number $n>1$, define the rational number\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}\\,(2n+1)(3^n+1)B_{2n}.\n$$\n\nFor every composite $n$ whose prime divisors all belong to OEIS A053176 (so $2p+1$ is composite for every prime divisor $p$ of $n$), must $F(n)$ be an integer?",
+          "title": "Cloitre’s Bernoulli integrality conjecture for OEIS A090825",
+          "value": "The proposed criterion would certify a family of Bernoulli sequence terms from the prime factorizations of their indices."
+        },
+        "zh": {
+          "statement": "设 $B_k$ 为第 $k$ 个伯努利数。对每个自然数 $n>1$，定义有理数\n\n$$\nF(n)=\\frac{3}{2}\\cdot\\frac{1}{n}\\,(2n+1)(3^n+1)B_{2n}.\n$$\n\n对任意合数 $n$，若它的每个素因子 $p$ 都属于 OEIS A053176（即 $2p+1$ 为合数），$F(n)$ 是否必为整数？",
+          "title": "Cloitre 的 OEIS A090825 伯努利数整性猜想",
+          "value": "若该判据成立，仅凭下标的素因数分解就能确认一类伯努利数表达式的整性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoit Cloitre"
+        ],
+        "locator": "A090825, COMMENTS, first sentence. The sequence heading defines the expression, and the A053176 link in that sentence specifies the allowed prime factors.",
+        "path": "README.md",
+        "prior_credit": "Benoit Cloitre posed the conjecture in OEIS A090825. The cited TrureTuring formalization refutes the full conjecture with the composite index 833.",
+        "revision": "485bcb198db7972a517d7b65442d0e67a3697e97",
+        "sha256": "7a5d2dedd12b2b1b7e4829e833382e4b91f649aec9e38c15ef2e6bc555edafd2"
+      },
+      "state": "preparing",
+      "target_digest": "198e3bb67aabbf3f88b69d7b7163c55d524510e8ab8dff6af151c83d0357a4e0"
+    }
+  }
 }
