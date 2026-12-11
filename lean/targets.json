@@ -24,6 +24,30 @@
           "value": "若该判据成立，仅凭下标的素因数分解就能确认一类伯努利数表达式的整性。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive composite domain excludes n = 0 and n = 1 as well as primes. For prime p the number 2*p+1 exceeds one, so nonprimality expresses compositeness.",
+        "correspondence": {
+          "conclusion": "Sequence membership for a composite index is equivalent to integrality of F n. The Lean existential integer equality expresses this conclusion.",
+          "correspondence": "The README and both accepted translations present the positive conjecture. The Lean quantifiers, implication direction, and all definitions match the archived original. The upstream claim is definitionally identical after renaming.",
+          "definitions": "The archived NAME field and A053176 link title specify both definitions. F n uses the same five rational factors and bernoulli (2*n), while A053176 p requires primality of p and compositeness of 2*p+1.",
+          "hypotheses": "The target has precisely the composite natural index restriction and a universal premise over each prime divisor of that index.",
+          "reviewer": "site-review-wq4fL2EJK3Ld6FVfVQsmnXGon5uzGndfmqeWnZMlbdg",
+          "scope": "The selected proposition is the first COMMENTS conjecture. The later prime congruence assertion and the subsequence finiteness question are independently located in the same COMMENTS paragraph.",
+          "source_statement": "OEIS A090825 COMMENTS sentence one asserts that composite numbers with all prime factors in A053176 are in the sequence. NAME gives the rational expression."
+        },
+        "dependencies": "The frozen target imports Mathlib.NumberTheory.Bernoulli and uses standard natural primality, divisibility, rational arithmetic and integer coercion.",
+        "domains": "Indices n and prime divisors p are naturals, F n takes values in rationals, and the integer witness z belongs to ℤ.",
+        "evidence": {
+          "audit_sha256": "bb5a35b7ab27a6b80610e347e9504e1a8fa238194603ce3368d959242a9a685d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f61b7c36387a2a1ab06b663b9e72a808b75d0d6feb9670345c2d6565f5a2608d"
+        },
+        "nonvacuity": "The fixed refutation uses n = 833 = 7*7*17, whose prime divisors give 15 and 35 under 2*p+1. The hypotheses are satisfiable.",
+        "preparer": "site-publication-485bcb198db7972a517d7b65442d0e67a3697e97",
+        "reviewer": "site-review-wq4fL2EJK3Ld6FVfVQsmnXGon5uzGndfmqeWnZMlbdg",
+        "source_sha256": "7a5d2dedd12b2b1b7e4829e833382e4b91f649aec9e38c15ef2e6bc555edafd2",
+        "target_digest": "198e3bb67aabbf3f88b69d7b7163c55d524510e8ab8dff6af151c83d0357a4e0"
+      },
       "source": {
         "authors": [
           "Benoit Cloitre"
@@ -34,7 +58,7 @@
         "revision": "485bcb198db7972a517d7b65442d0e67a3697e97",
         "sha256": "7a5d2dedd12b2b1b7e4829e833382e4b91f649aec9e38c15ef2e6bc555edafd2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "198e3bb67aabbf3f88b69d7b7163c55d524510e8ab8dff6af151c83d0357a4e0"
     }
   }
